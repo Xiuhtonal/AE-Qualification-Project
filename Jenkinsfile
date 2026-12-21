@@ -1,13 +1,18 @@
 pipeline {
 	agent any
 	stages {
-		stage('Build Dotnet')
+		stage('Setup') {
 			steps {
+				echo 'Setting up build'
+				sh 'dotnet restore'
 				sh 'dotnet build'
 			}
-		stage('Run tests')
+		}
+		stage('Run') {
 			steps {
+				echo 'Running TCs'
 				sh 'dotnet test'
 			}
+		}
 	}
 }
